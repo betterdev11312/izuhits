@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Music Player - Ouça suas músicas favoritas">
+    <title>Music Player - Suas Músicas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="music.css">
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="background">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🎵</span>
+                <span class="logo-text">Music Player</span>
+            </div>
+            <nav class="nav">
+                <a href="#" class="nav-link active">Início</a>
+                <a href="#" class="nav-link">Biblioteca</a>
+                <a href="#" class="nav-link">Playlists</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Player Section -->
+            <section class="player-section">
+                <div class="player-card glass-card">
+                    <!-- Album Art -->
+                    <div class="album-art-container">
+                        <div class="album-art" id="albumArt">
+                            <div class="vinyl-effect"></div>
+                            <span class="album-placeholder">🎵</span>
+                        </div>
+                    </div>
+
+                    <!-- Track Info -->
+                    <div class="track-info">
+                        <h2 class="track-title" id="trackTitle">Selecione uma música</h2>
+                        <p class="track-artist" id="trackArtist">Artista</p>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <span class="time-label" id="currentTime">0:00</span>
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                            <input type="range" class="progress-slider" id="progressSlider" min="0" max="100" value="0">
+                        </div>
+                        <span class="time-label" id="duration">0:00</span>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="player-controls">
+                        <button class="control-btn" id="shuffleBtn" title="Aleatório">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="prevBtn" title="Anterior">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" />
+                            </svg>
+                        </button>
+                        <button class="play-btn" id="playBtn" title="Play/Pause">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" id="playIcon">
+                                <path d="M8 5v14l11-7z" />
+                            </svg>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" id="pauseIcon"
+                                style="display: none;">
+                                <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="nextBtn" title="Próxima">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 18h2V6h-2zm-11-7l8.5-6v12z" />
+                            </svg>
+                        </button>
+                        <button class="control-btn" id="repeatBtn" title="Repetir">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M17 1l4 4-4 4" />
+                                <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                                <path d="M7 23l-4-4 4-4" />
+                                <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Volume Control -->
+                    <div class="volume-container">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="volume-icon">
+                            <path
+                                d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+                        </svg>
+                        <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70">
+                        <span class="volume-label" id="volumeLabel">70%</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Playlist Section -->
+            <section class="playlist-section">
+                <h2 class="section-title">
+                    <span class="title-icon">🎧</span>
+                    Sua Playlist
+                </h2>
+
+                <div class="playlist" id="playlist">
+                    <!-- Músicas serão adicionadas aqui via JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Audio Element (Hidden) -->
+    <audio id="audioPlayer"></audio>
+
+    <script src="music.js"></script>
+</body>
+
+</html>
